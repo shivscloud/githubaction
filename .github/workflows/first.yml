@@ -1,0 +1,36 @@
+name : my-first-yaml-demo
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+Jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: welcome message for the first job
+        run: echo "Welcome to Rajesh github actions demo for the production learning"
+      - name: want to show the OS
+        run : cat /etc/os-release
+      - name: Display where am i 
+        run : pwd
+
+      - name: Verify the softwares
+        run: |
+          echo "Checking installed software versions..."
+          echo "Python version:"
+          python3 --version
+          docker --version
+          git --version
+
+      - name: get the repo information
+        run: |
+          echo "Repository Information:"
+          echo "Repository Name: ${{ github.repository }}"
+          echo "Repository Owner: ${{ github.repository_owner }}"
+          echo "Repository URL: ${{ github.server_url }}/${{ github.repository }}"          
