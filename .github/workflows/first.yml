@@ -8,10 +8,9 @@ on:
 permissions:
   contents: read
 
-Jobs:
+jobs:
   first-job:
     runs-on: ubuntu-latest
-
     steps:
       - name: welcome message for the first job
         run: echo "Welcome to Rajesh github actions demo for the production learning"
@@ -34,3 +33,7 @@ Jobs:
           echo "Repository Name: ${{ github.repository }}"
           echo "Repository Owner: ${{ github.repository_owner }}"
           echo "Repository URL: ${{ github.server_url }}/${{ github.repository }}"          
+
+
+
+
