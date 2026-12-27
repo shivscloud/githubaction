@@ -1,39 +1,34 @@
-name : my-first-yaml-demo
+name : deepdive github actions checkout
+
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  first-job:
+  checkout-demo:
     runs-on: ubuntu-latest
-    steps:
-      - name: welcome message for the first job
-        run: echo "Welcome to Rajesh github actions demo for the production learning"
-      - name: want to show the OS
-        run : cat /etc/os-release
-      - name: Display where am i 
-        run : pwd
-
-      - name: Verify the softwares
+    steps: 
+      - name: check the files  
         run: |
-          echo "Checking installed software versions..."
-          echo "Python version:"
-          python3 --version
-          docker --version
+          echo "file before checkout"
+          ls -la
+      - name: checkout the source code
+        uses: actions/checkout@v6    
+
+      - name: After checkout
+        run: |
+          echo "files after checkout"
+          ls -la
+      - name: read the readme file
+        run: cat README.md
+
+      - name: display the git information
+        run: |
           git --version
-
-      - name: get the repo information
-        run: |
-          echo "Repository Information:"
-          echo "Repository Name: ${{ github.repository }}"
-          echo "Repository Owner: ${{ github.repository_owner }}"
-          echo "Repository URL: ${{ github.server_url }}/${{ github.repository }}"          
+          git log -1 --oneline
+          git branch
 
 
-
-
+       
