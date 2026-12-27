@@ -17,6 +17,7 @@ jobs:
           echo "build completed"
   test:
     runs-on: ubuntu-latest
+    needs: build
     steps:
       - name: second job
         run: echo "test jobs is running"                  
