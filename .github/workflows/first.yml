@@ -1,34 +1,22 @@
-name : deepdive github actions checkout
+name: job dependency
 
 on:
   workflow_dispatch:
 
-permissions:
+permission:
   contents: read
 
 jobs:
-  checkout-demo:
+  build:
     runs-on: ubuntu-latest
-    steps: 
-      - name: check the files  
-        run: |
-          echo "file before checkout"
-          ls -la
-      - name: checkout the source code
-        uses: actions/checkout@v6    
-
-      - name: After checkout
-        run: |
-          echo "files after checkout"
-          ls -la
-      - name: read the readme file
-        run: cat README.md
-
-      - name: display the git information
-        run: |
-          git --version
-          git log -1 --oneline
-          git branch
-
-
-       
+    steps:
+      - name: build the application
+        run: | 
+          echo "build the applicaton"
+          sleep 5
+          echo "build completed"
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: second job
+        run: echo "test jobs is running"                  
